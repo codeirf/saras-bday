@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sara! 🎉</title>
+    
+    <!-- SEO and Social Media Meta Tags -->
+    <meta name="description" content="A special birthday celebration for Sara - filled with love, memories, and joy!">
+    <meta property="og:title" content="Happy Birthday Sara! 🎉">
+    <meta property="og:description" content="A special birthday website crafted with love">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Preload hero background image (add your moon.jpg to assets/images/) -->
+    <link rel="preload" as="image" href="assets/images/moon.jpg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+    
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button id="music-toggle" class="audio-btn" title="Toggle Music">🎵</button>
+        <button id="sound-toggle" class="audio-btn" title="Toggle Sound Effects">🔊</button>
+    </div>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="word" data-delay="0">Happy</span>
+                        <span class="word" data-delay="500">Birthday</span>
+                        <span class="word hero-name" data-delay="1000">Sara</span>
+                        <span class="word" data-delay="1500">! 🎉</span>
+                    </h1>
+                    <p class="hero-subtitle">Today is all about celebrating the incredible person you are</p>
+                    <nav class="quick-nav" aria-label="Section navigation">
+                        <a href="#countdown">Countdown</a>
+                        <a href="#messages">Messages</a>
+                        
+                        <a href="#riddle">Riddle</a>
+                        <a href="#surprise">Surprise</a>
+                    </nav>
+                </div>
+                <div class="floating-balloons">
+                    <div class="balloon balloon-1">🎈</div>
+                    <div class="balloon balloon-2">🎈</div>
+                    <div class="balloon balloon-3">🎈</div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll to unwrap your surprises</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section id="countdown" class="countdown-section">
+            <div class="container">
+                <h2 class="section-title">Birthday Countdown</h2>
+                <p class="countdown-subtitle">Until your special day in Tunisia 🇹🇳</p>
+                
+                <div class="countdown-display" role="timer" aria-live="polite" aria-label="Countdown to Sara's birthday in Tunisia">
+                    <div class="countdown-item" data-unit="days">
+                        <div class="flip" aria-label="Days" data-flip-unit="days">
+                            <span class="flip-top" id="days-top" aria-hidden="true">00</span>
+                            <span class="flip-bottom" id="days" aria-hidden="true">00</span>
+                        </div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" data-unit="hours">
+                        <div class="flip" aria-label="Hours" data-flip-unit="hours">
+                            <span class="flip-top" id="hours-top" aria-hidden="true">00</span>
+                            <span class="flip-bottom" id="hours" aria-hidden="true">00</span>
+                        </div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" data-unit="minutes">
+                        <div class="flip" aria-label="Minutes" data-flip-unit="minutes">
+                            <span class="flip-top" id="minutes-top" aria-hidden="true">00</span>
+                            <span class="flip-bottom" id="minutes" aria-hidden="true">00</span>
+                        </div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item" data-unit="seconds">
+                        <div class="flip" aria-label="Seconds" data-flip-unit="seconds">
+                            <span class="flip-top" id="seconds-top" aria-hidden="true">00</span>
+                            <span class="flip-bottom" id="seconds" aria-hidden="true">00</span>
+                        </div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <div class="countdown-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p class="timezone-info">Tunisia Time (UTC+1)</p>
+                </div>
+                
+                <div id="birthday-message" class="birthday-message hidden">
+                    <h3>🎉 IT'S YOUR BIRTHDAY! 🎉</h3>
+                    <p>Happy Birthday, Sara! May this year bring you endless joy, love, and beautiful memories!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Messages Section -->
+        <section id="messages" class="messages-section">
+            <div class="container">
+                <h2 class="section-title">Messages from the Heart</h2>
+                <p class="section-subtitle">Some thoughts I wanted to share with you on your special day</p>
+                
+                <div class="messages-container">
+                    <div class="message-card" data-message="1">
+                        <div class="card-header">
+                            <span class="card-number">01</span>
+                            <span class="card-emoji">�</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Hey You</h3>
+                            <p>Sara, I still don’t get how one person can be this cute, kind and unintentionally funny at the same time. You make ordinary chats feel like little sunsets. I love you, my queenbee.</p>
+                        </div>
+                    </div>
+
+                    <div class="message-card" data-message="2">
+                        <div class="card-header">
+                            <span class="card-number">02</span>
+                            <span class="card-emoji">🧋</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Little Things</h3>
+                            <p>The way you fix your slightly curly hair after shower, the way you laugh before the joke fully lands, the way you care even when tired— those tiny things melt me every time. I love you, queenbee.</p>
+                        </div>
+                    </div>
+
+                    <div class="message-card" data-message="3">
+                        <div class="card-header">
+                            <span class="card-number">03</span>
+                            <span class="card-emoji">💫</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Our Moments</h3>
+                            <p>Scrolling back through old chats feels like re‑watching my favorite comfort series. Inside jokes, random voice notes, sleepy replies— they all matter. I love you more than I admit out loud.</p>
+                        </div>
+                    </div>
+
+                    <div class="message-card" data-message="4">
+                        <div class="card-header">
+                            <span class="card-number">04</span>
+                            <span class="card-emoji">🧠</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Your Growth</h3>
+                            <p>I’ve watched you level up through hard days and quiet fights nobody saw. You’re tougher than you think and softer than you admit— perfect combo. I’m proud of you. I love you, queenbee.</p>
+                        </div>
+                    </div>
+
+                    <div class="message-card" data-message="5">
+                        <div class="card-header">
+                            <span class="card-number">05</span>
+                            <span class="card-emoji">👑🐝</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>All Of It</h3>
+                            <p>You being sleepy. You being dramatic. You hyping others while forgetting yourself. You fixing that hair like a ritual. You laughing too hard at dumb stuff. I’m here for all versions. I love you my queenbee. Always.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-navigation">
+                    <button class="nav-btn" id="prev-message">← Previous</button>
+                    <div class="message-progress">
+                        <span id="current-message">1</span> of <span id="total-messages">5</span>
+                    </div>
+                    <button class="nav-btn" id="next-message">Next →</button>
+                    <button class="nav-btn" id="auto-play-toggle" aria-pressed="false" title="Toggle auto play of messages">Auto ▶</button>
+                </div>
+                <div class="message-dots" id="message-dots" aria-label="Message navigation" role="tablist"></div>
+            </div>
+        </section>
+
+        
+
+        <!-- Childhood Gallery Section -->
+        <section id="childhood" class="childhood-section">
+            <div class="container">
+                <h2 class="section-title">Little Sara Through The Years</h2>
+                <p class="section-subtitle">Snapshots of the bright, adorable girl who grew into the amazing person you are today</p>
+                <div class="childhood-grid" id="childhood-grid">
+                    <figure class="childhood-item span-2" data-index="0">
+                        <img src="assets/images/childhood/1.jpg" loading="lazy" alt="Childhood photo 1" class="childhood-photo" />
+                        <figcaption>01</figcaption>
+                    </figure>
+                    <figure class="childhood-item" data-index="1">
+                        <img src="assets/images/childhood/2.jpg" loading="lazy" alt="Childhood photo 2" class="childhood-photo" />
+                        <figcaption>02</figcaption>
+                    </figure>
+                    <figure class="childhood-item tall" data-index="2">
+                        <img src="assets/images/childhood/3.jpg" loading="lazy" alt="Childhood photo 3" class="childhood-photo" />
+                        <figcaption>03</figcaption>
+                    </figure>
+                    <figure class="childhood-item" data-index="3">
+                        <img src="assets/images/childhood/4.jpg" loading="lazy" alt="Childhood photo 4" class="childhood-photo" />
+                        <figcaption>04</figcaption>
+                    </figure>
+                    <figure class="childhood-item wide" data-index="4">
+                        <img src="assets/images/childhood/5.jpg" loading="lazy" alt="Childhood photo 5" class="childhood-photo" />
+                        <figcaption>05</figcaption>
+                    </figure>
+                    <figure class="childhood-item" data-index="5">
+                        <img src="assets/images/childhood/6.jpg" loading="lazy" alt="Childhood photo 6" class="childhood-photo" />
+                        <figcaption>06</figcaption>
+                    </figure>
+                    <figure class="childhood-item span-2" data-index="6">
+                        <img src="assets/images/childhood/7.jpg" loading="lazy" alt="Childhood photo 7" class="childhood-photo" />
+                        <figcaption>07</figcaption>
+                    </figure>
+                    <figure class="childhood-item" data-index="7">
+                        <img src="assets/images/childhood/8.jpg" loading="lazy" alt="Childhood photo 8" class="childhood-photo" />
+                        <figcaption>08</figcaption>
+                    </figure>
+                    <figure class="childhood-item tall" data-index="8">
+                        <img src="assets/images/childhood/9.jpg" loading="lazy" alt="Childhood photo 9" class="childhood-photo" />
+                        <figcaption>09</figcaption>
+                    </figure>
+                </div>
+                <div class="childhood-note">
+                    <p>Hover or tap to zoom. Click any photo to open it larger.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riddle / Mini-Game Section -->
+        <section id="riddle" class="riddle-section">
+            <div class="container">
+                <h2 class="section-title">Silly Mini Puzzle</h2>
+                <p class="section-subtitle">Crack this goofy clue and see why I'm low‑key obsessed 🤭</p>
+                <div class="riddle-wrapper">
+                    <div class="riddle-card" aria-live="polite">
+                        <p class="riddle-text">Every morning after your shower you gently dry it, add a little care, tame the slight curls and boom – instant glow upgrade. I keep hyping it because it's that good. What is it?</p>
+                        <form id="riddle-form" class="riddle-form" autocomplete="off">
+                            <label for="riddle-answer" class="visually-hidden">Your Answer</label>
+                            <input id="riddle-answer" name="answer" placeholder="Type your answer" maxlength="20" required />
+                            <button type="submit" class="riddle-submit">Reveal ✨</button>
+                        </form>
+                        <p class="riddle-feedback" id="riddle-feedback" role="status"></p>
+                    </div>
+                    <div class="riddle-secret" id="riddle-secret" aria-hidden="true">
+                        <div class="secret-inner">
+                            <h3>💇‍♀️ CURLY CROWN APPRECIATION 💫</h3>
+                            <p>Your slightly curly, freshly showered, everyday styled hair = unfair levels of perfection. This was just a setup so I could hype your routine and that soft curl magic. Keep being unstoppable.</p>
+                            <div class="secret-emojis">💖✨🎂🌈</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surprise Section -->
+        <section id="surprise" class="surprise-section">
+            <div class="container">
+                <h2 class="section-title">One Last Surprise</h2>
+                
+                <div class="surprise-box" id="surprise-box">
+                    <div class="surprise-box-lid"></div>
+                    <div class="surprise-content">
+                        <h3>🎁 Click to Open!</h3>
+                        <p>There's something special waiting for you...</p>
+                    </div>
+                </div>
+
+                <div class="surprise-reveal" id="surprise-reveal">
+                    <div class="surprise-message">
+                        <h3>🌟 You Are Extraordinary! 🌟</h3>
+                        <p>Sara, I wanted to create something special for you because you mean so much to me. This website is a small gift of my appreciation for the wonderful person you are. Thank you for being an amazing friend and lover I love you soo  much!</p>
+                        <div class="surprise-emoji">🎉💝🌺✨🎈</div>
+                        <button class="celebrate-btn" id="celebrate-btn">Celebrate! 🎊</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Made with 💖 especially for Sara</p>
+                <p class="footer-note">May your birthday be as beautiful and special as you are</p>
+                
+                <!-- Easter Egg Hint -->
+                <div class="easter-egg-hint">
+                    <p>🤫 Psst... try the Konami code for a special surprise!</p>
+                    <small>(↑ ↑ ↓ ↓ ← → ← → B A)</small>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Hidden Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="assets/audio/birthday-melody.mp3" type="audio/mpeg">
+        <source src="assets/audio/birthday-melody.wav" type="audio/wav">
+    </audio>
+    
+    <audio id="confetti-sound">
+        <source src="assets/audio/confetti.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="click-sound">
+        <source src="assets/audio/click.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/countdown.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/audio.js"></script>
+    <script src="scripts/puzzle.js"></script>
+    <script src="scripts/gallery.js"></script>
+</body>
+</html>

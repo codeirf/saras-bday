@@ -1,0 +1,598 @@
+/* =============================================
+   SARA'S BIRTHDAY WEBSITE - RESPONSIVE STYLES
+   Mobile-first responsive design
+   ============================================= */
+
+/* ===== BASE MOBILE STYLES (320px+) ===== */
+/* Already defined in main.css as mobile-first approach */
+
+/* ===== SMALL MOBILE ADJUSTMENTS (320px - 480px) ===== */
+@media (max-width: 480px) {
+  :root {
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+  }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  /* Hero Section Mobile */
+  .hero-section {
+    padding: var(--spacing-md) 0;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .hero-title .word {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    padding: 0 var(--spacing-sm);
+  }
+
+  /* Floating balloons - reduce size */
+  .balloon {
+    font-size: 2rem;
+  }
+
+  /* Audio controls mobile */
+  .audio-controls {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    flex-direction: column;
+  }
+
+  .audio-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
+  /* Countdown mobile */
+  .countdown-display {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    max-width: 300px;
+    margin: var(--spacing-md) auto;
+  }
+
+  .countdown-item {
+    min-width: auto;
+    padding: var(--spacing-sm);
+  }
+
+  .countdown-number {
+    font-size: 1.8rem;
+  }
+
+  .countdown-label {
+    font-size: 0.75rem;
+  }
+
+  .countdown-separator {
+    display: none;
+  }
+
+  /* Messages mobile */
+  .messages-container {
+    min-height: 350px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .message-card {
+    padding: var(--spacing-md);
+  }
+
+  .card-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .card-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .message-navigation {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .nav-btn {
+    width: 100%;
+    max-width: 200px;
+    padding: var(--spacing-sm);
+    font-size: 0.9rem;
+  }
+
+  /* Photo timeline mobile */
+  .photo-timeline {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .photo-placeholder {
+    height: 200px;
+    padding: var(--spacing-sm);
+  }
+
+  .photo-emoji {
+    font-size: 3rem;
+  }
+
+  .photo-placeholder p {
+    font-size: 0.85rem;
+  }
+
+  .photo-caption {
+    padding: var(--spacing-sm);
+  }
+
+  /* Surprise section mobile */
+  .surprise-box {
+    width: 120px;
+    height: 120px;
+  }
+
+  .surprise-box-lid {
+    height: 36px;
+  }
+
+  .surprise-content {
+    height: 84px;
+    font-size: 0.9rem;
+  }
+
+  .surprise-message {
+    padding: var(--spacing-md);
+    margin: 0 var(--spacing-sm);
+  }
+
+  .celebrate-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.95rem;
+  }
+
+  /* Footer mobile */
+  .footer {
+    padding: var(--spacing-md) 0;
+  }
+
+  .easter-egg-hint {
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+  }
+
+  .easter-egg-hint small {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===== LARGE MOBILE / SMALL TABLET (481px - 768px) ===== */
+@media (min-width: 481px) and (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .countdown-display {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-sm);
+    max-width: 500px;
+    margin: var(--spacing-lg) auto;
+  }
+
+  .countdown-separator {
+    display: none;
+  }
+
+  .photo-timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .message-navigation {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+/* ===== TABLET (769px - 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+  }
+
+  .countdown-display {
+    gap: var(--spacing-md);
+  }
+
+  .countdown-separator {
+    display: block;
+  }
+
+  .photo-timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .messages-container {
+    max-width: 700px;
+    min-height: 450px;
+  }
+
+  .surprise-box {
+    width: 180px;
+    height: 180px;
+  }
+
+  .surprise-box-lid {
+    height: 54px;
+  }
+
+  .surprise-content {
+    height: 126px;
+  }
+}
+
+/* ===== DESKTOP (1025px - 1440px) ===== */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .container {
+    max-width: 1200px;
+    padding: 0 var(--spacing-lg);
+  }
+
+  .photo-timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .countdown-display {
+    gap: var(--spacing-lg);
+  }
+
+  .messages-container {
+    max-width: 800px;
+    min-height: 500px;
+  }
+}
+
+/* ===== LARGE DESKTOP (1441px+) ===== */
+@media (min-width: 1441px) {
+  .container {
+    max-width: 1400px;
+    padding: 0 var(--spacing-xl);
+  }
+
+  .hero-title {
+    font-size: clamp(4rem, 6vw, 6rem);
+  }
+
+  .photo-timeline {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .messages-container {
+    max-width: 900px;
+  }
+
+  .surprise-box {
+    width: 220px;
+    height: 220px;
+  }
+
+  .surprise-box-lid {
+    height: 66px;
+  }
+
+  .surprise-content {
+    height: 154px;
+  }
+}
+
+/* ===== LANDSCAPE MOBILE SPECIFIC ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 100vh;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+  }
+
+  .hero-content {
+    margin-top: var(--spacing-md);
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6vh, 3rem);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 3vh, 1.1rem);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .scroll-indicator {
+    position: relative;
+    bottom: auto;
+    margin-top: var(--spacing-md);
+  }
+
+  .floating-balloons {
+    display: none;
+  }
+
+  .countdown-section,
+  .messages-section,
+  .surprise-section {
+    padding: var(--spacing-lg) 0;
+  }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (pointer: coarse) {
+  /* Increase touch targets */
+  .audio-btn,
+  .nav-btn,
+  .celebrate-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better spacing for touch */
+  .message-navigation {
+    gap: var(--spacing-md);
+  }
+
+  /* Hover effects for touch */
+  .photo-card:active {
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  .message-card:active {
+    transform: scale(0.98);
+  }
+
+  .surprise-box:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ===== HIGH DPI DISPLAYS ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Optimize for retina displays */
+  .section-title::after {
+    height: 2px;
+  }
+
+  .progress-bar {
+    height: 6px;
+  }
+
+  .scroll-progress {
+    height: 3px;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .audio-controls,
+  .scroll-indicator,
+  .floating-balloons,
+  #particles-canvas,
+  #confetti-container {
+    display: none !important;
+  }
+
+  .hero-section {
+    background: white !important;
+    page-break-after: always;
+  }
+
+  .section-title {
+    color: black !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .message-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    page-break-inside: avoid;
+    margin-bottom: var(--spacing-md);
+  }
+
+  /* photo-timeline removed */
+
+  .surprise-section {
+    page-break-before: always;
+  }
+}
+
+/* ===== REDUCED MOTION PREFERENCES ===== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section {
+    background: var(--primary-red) !important;
+    animation: none !important;
+  }
+
+  .balloon {
+    animation: none !important;
+  }
+
+  .scroll-arrow {
+    animation: none !important;
+  }
+
+  .countdown-number.changing {
+    animation: none !important;
+  }
+
+  .floating {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.1s !important;
+    animation-duration: 0.1s !important;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-white: #1a1a1a;
+    --light-gray: #2d2d2d;
+    --dark-gray: #ffffff;
+    --medium-gray: #cccccc;
+    --shadow: rgba(255, 255, 255, 0.1);
+    --shadow-dark: rgba(255, 255, 255, 0.2);
+  }
+
+  body {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .message-card,
+  .photo-card,
+  .countdown-item,
+  .surprise-message {
+    background: #2d2d2d !important;
+    color: #ffffff;
+  }
+
+  .photo-placeholder {
+    background: var(--gradient-primary) !important;
+  }
+
+  .audio-btn {
+    background: #2d2d2d;
+    color: #ffffff;
+  }
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-red: #cc0000;
+    --gold: #ffcc00;
+    --shadow: rgba(0, 0, 0, 0.8);
+    --shadow-dark: rgba(0, 0, 0, 0.9);
+  }
+
+  .section-title::after {
+    background: var(--primary-red);
+  }
+
+  .hero-title .word {
+    text-shadow: 2px 2px 0px #000000;
+  }
+
+  .message-card,
+  .photo-card {
+    border: 2px solid var(--primary-red);
+  }
+}
+
+/* ===== FOCUS STYLES FOR KEYBOARD NAVIGATION ===== */
+.audio-btn:focus,
+.nav-btn:focus,
+.celebrate-btn:focus,
+.surprise-box:focus {
+  outline: 3px solid var(--primary-red);
+  outline-offset: 2px;
+}
+
+.photo-card:focus,
+.message-card:focus {
+  outline: 2px solid var(--primary-red);
+  outline-offset: 4px;
+}
+
+/* ===== VERY SMALL SCREENS (< 320px) ===== */
+@media (max-width: 319px) {
+  .hero-title {
+    font-size: 1.5rem !important;
+  }
+
+  .countdown-display {
+    grid-template-columns: 1fr 1fr;
+    max-width: 250px;
+  }
+
+  .countdown-item {
+    padding: var(--spacing-xs);
+  }
+
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+
+  .message-card {
+    padding: var(--spacing-sm);
+  }
+
+  .surprise-box {
+    width: 100px;
+    height: 100px;
+  }
+
+  .audio-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ===== CUSTOM SCROLLBAR FOR WEBKIT BROWSERS ===== */
+@media (min-width: 769px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--light-gray);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-red);
+  }
+}

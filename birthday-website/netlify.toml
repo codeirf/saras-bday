@@ -1,0 +1,98 @@
+# Netlify deployment configuration for Sara's Birthday Website
+# This file optimizes the deployment for performance and security
+
+[build]
+  # The directory to publish (current directory since we have index.html here)
+  publish = "."
+  
+  # Build command (not needed for static site, but can be used for future enhancements)
+  # command = "npm run build"
+
+[build.environment]
+  # Environment settings
+  NODE_VERSION = "18"
+
+# HTTP headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security headers
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Cache control for static assets
+    Cache-Control = "public, max-age=31536000"
+
+# Specific cache rules for different file types
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.mp3"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# Redirect rules
+[[redirects]]
+  from = "/birthday"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sara"
+  to = "/"
+  status = 301
+
+# SPA fallback (in case of future enhancements)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Form processing (for future contact forms)
+# [[plugins]]
+#   package = "@netlify/plugin-lighthouse"
+
+# Environment variables (can be set in Netlify dashboard)
+# [context.production.environment]
+#   BIRTHDAY_DATE = "2025-08-20"
+#   TIMEZONE = "Africa/Tunis"
+
+# Deploy previews configuration
+[context.deploy-preview]
+  [context.deploy-preview.environment]
+    CONTEXT = "deploy-preview"
+
+# Branch deploys
+[context.branch-deploy]
+  [context.branch-deploy.environment]
+    CONTEXT = "branch-deploy"
+
+# Edge functions (for future enhancements)
+# [[edge_functions]]
+#   function = "birthday-countdown"
+#   path = "/api/countdown"
